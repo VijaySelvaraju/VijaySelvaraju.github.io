@@ -1,125 +1,205 @@
-type Project = {
-  name: string
-  description: string
-  link: string
-  video: string
-  id: string
+export const PROFILE = {
+  name: 'Vijay',
+  intro: 'Hi, I’m Vijay',
 }
+
+export const SECTIONS = [
+  { id: 'work', title: 'Work', description: 'Career timeline.' },
+  { id: 'education', title: 'Education', description: 'Degrees and schools.' },
+] as const
 
 type WorkExperience = {
   company: string
+  title?: string
+  location?: string
+  period?: string
+}
+
+type CommunityEntry = {
+  name: string
+  role: string
+  period: string
+  link?: string
+}
+
+export type Favorite = {
   title: string
-  start: string
-  end: string
-  link: string
-  id: string
+  creator?: string
+  link?: string
+  feed?: string
+  note?: string
 }
 
-type BlogPost = {
-  title: string
-  description: string
-  link: string
-  uid: string
-}
-
-type SocialLink = {
-  label: string
-  link: string
-}
-
-export const PROJECTS: Project[] = [
-  {
-    name: 'Motion Primitives Pro',
-    description:
-      'Advanced components and templates to craft beautiful websites.',
-    link: 'https://pro.motion-primitives.com/',
-    video:
-      'https://res.cloudinary.com/read-cv/video/upload/t_v_b/v1/1/profileItems/W2azTw5BVbMXfj7F53G92hMVIn32/newProfileItem/d898be8a-7037-4c71-af0c-8997239b050d.mp4?_a=DATAdtAAZAA0',
-    id: 'project1',
-  },
-  {
-    name: 'Motion Primitives',
-    description: 'UI kit to make beautiful, animated interfaces.',
-    link: 'https://motion-primitives.com/',
-    video:
-      'https://res.cloudinary.com/read-cv/video/upload/t_v_b/v1/1/profileItems/W2azTw5BVbMXfj7F53G92hMVIn32/XSfIvT7BUWbPRXhrbLed/ee6871c9-8400-49d2-8be9-e32675eabf7e.mp4?_a=DATAdtAAZAA0',
-    id: 'project2',
-  },
-]
-
+// Entries appear in the order listed here. List the most recent role first.
 export const WORK_EXPERIENCE: WorkExperience[] = [
   {
-    company: 'Reglazed Studio',
-    title: 'CEO',
-    start: '2024',
-    end: 'Present',
-    link: 'https://ibelick.com',
-    id: 'work1',
+    company: 'Danone',
+    title: 'Global HRIS – Learning & Safety IT Manager',
+    location: 'Greater Paris, France',
+    period: '2023 – Present',
   },
   {
-    company: 'Freelance',
-    title: 'Design Engineer',
-    start: '2022',
-    end: '2024',
-    link: 'https://ibelick.com',
-    id: 'work2',
+    company: 'Red Bull',
+    title: 'Global HRIS Specialist',
+    location: 'Salzburg, Austria',
+    period: '2022 – 2023',
   },
   {
-    company: 'Freelance',
-    title: 'Front-end Developer',
-    start: '2017',
-    end: 'Present',
-    link: 'https://ibelick.com',
-    id: 'work3',
+    company: 'Danone',
+    title: 'Global HRIS Technical Project Manager (Apprenticeship)',
+    location: 'Rueil-Malmaison, France',
+    period: '2020 – 2021',
+  },
+  {
+    company: 'Danone',
+    title: 'Global Learning & Development Intern',
+    location: 'Paris, France',
+    period: '2020',
+  },
+  {
+    company: 'Delroit',
+    title: 'Co-Founder',
+    location: 'Coimbatore, India',
+    period: '2018',
+  },
+  {
+    company: 'Karunya University',
+    title: 'Institutional Research Trainee @ CTC',
+    location: 'Coimbatore, India',
+    period: '2017 – 2018',
+  },
+]
+export const EDUCATION = [
+  {
+    school: 'INSEEC',
+    degree: 'MBA in Marketing, Brand Management & Commercial Strategy',
+    period: '2020 – 2021',
+  },
+  {
+    school: 'IÉSEG School of Management',
+    degree: 'MSc in International Business',
+    period: '2019 – 2020',
+  },
+  {
+    school: 'Karunya University',
+    degree: 'B.Tech in Computer Science and Engineering',
+    period: '2014 – 2018',
   },
 ]
 
-export const BLOG_POSTS: BlogPost[] = [
+export const COMMUNITY: CommunityEntry[] = [
   {
-    title: 'Exploring the Intersection of Design, AI, and Design Engineering',
-    description: 'How AI is changing the way we design',
-    link: '/blog/exploring-the-intersection-of-design-ai-and-design-engineering',
-    uid: 'blog-1',
+    name: 'Outrun',
+    role: 'Runner, occasional pilot, and full-time bargain hunter.',
+    period: '2024 – Present',
   },
   {
-    title: 'Why I left my job to start my own company',
-    description:
-      'A deep dive into my decision to leave my job and start my own company',
-    link: '/blog/exploring-the-intersection-of-design-ai-and-design-engineering',
-    uid: 'blog-2',
+    name: 'Paris International Badminton Association',
+    role: 'Community Operations Lead and Co-Organizer',
+    period: '2023 – Present',
   },
   {
-    title: 'What I learned from my first year of freelancing',
-    description:
-      'A look back at my first year of freelancing and what I learned',
-    link: '/blog/exploring-the-intersection-of-design-ai-and-design-engineering',
-    uid: 'blog-3',
+    name: 'Be My Eyes',
+    role: 'Sighted Volunteer',
+    period: '2023 – Present',
   },
   {
-    title: 'How to Export Metadata from MDX for Next.js SEO',
-    description: 'A guide on exporting metadata from MDX files to leverage Next.js SEO features.',
-    link: '/blog/example-mdx-metadata',
-    uid: 'blog-4',
+    name: 'Zooniverse',
+    role: 'Citizen Scientist',
+    period: '2017 – 2018',
   },
 ]
+export const FAVORITES: {
+  books: Favorite[]
+  podcasts: Favorite[]
+  currentSong: Favorite | null
+} = {
+  books: [
+    {
+      title: 'Animal Farm',
+      creator: 'George Orwell',
+      link: 'https://www.goodreads.com/book/show/8349198',
+    },
+    {
+      title: 'Shoe Dog',
+      creator: 'Phil Knight',
+      link: 'https://www.goodreads.com/book/show/4030991',
+    },
+    {
+      title: 'And Then There Were None',
+      creator: 'Agatha Christie',
+      link: 'https://www.goodreads.com/book/show/16299',
+    },
+  ],
+  podcasts: [
+    {
+      title: 'Cautionary Tales',
+      creator: 'Tim Harford',
+      link: 'https://www.pushkin.fm/podcasts/cautionary-tales',
+      feed: 'https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/c0ae8c6e-22f0-4e9b-ac1c-ae390037ac53/7f5a4714-6b10-4ccf-a424-ae390037ac70/podcast.rss',
+    },
+    {
+      title: 'The Lazarus Heist',
+      creator: 'Jean Lee and Geoff White',
+      link: 'https://podcasts.apple.com/us/podcast/the-lazarus-heist-s1-trailer/id1561990291?i=1000516329454',
+      feed: 'https://podcasts.files.bbci.co.uk/w13xtvg9.rss',
+    },
+    {
+      title: 'Persona: The French Deception',
+      creator: 'Evan Ratliff',
+      link: 'https://podcasts.apple.com/us/podcast/persona-the-french-deception/id1625387454',
+      feed: 'https://rss.art19.com/the-french-deception',
+    },
+    {
+      title: 'Hooked',
+      creator: 'Josh Dean · Apple TV',
+      link: 'https://podcasts.apple.com/us/podcast/hooked/id1592401710',
+      feed: 'https://rss.art19.com/hooked',
+    },
+  ],
+  currentSong: null,
+}
 
-export const SOCIAL_LINKS: SocialLink[] = [
+export const ABOUT = {
+  heading: 'Hey, Vijay here! A little more about me.',
+  paragraphs: [
+    'Give me a coffee receipt and there’s a decent chance I’ll turn it into a side project. I built a tool that lets me say “four euros for coffee,” check what it heard, and send the expense to my budget in YNAB.',
+    'I’m based in Paris, where I manage the technology behind learning and safety at Danone. Before that, I worked on HR systems at Red Bull in Salzburg. One of my favorite things to build outside work was a reader for the French citizenship handbook. You can put the French and English passages side by side, bookmark the tricky bits, and keep reading when the Métro loses signal.',
+    'Away from the screen, I co-organize badminton sessions in Paris.',
+    'If you’ve got a little problem that deserves its own little tool, I’d love to hear it. Badminton invitations are welcome too.',
+  ],
+  photo: '/images/temporary-landscape.jpg',
+  photoDescription: 'Mountain valley',
+  email: 'vijayselvaraju26@gmail.com',
+}
+
+export const SOCIAL_LINKS = [
   {
-    label: 'Github',
-    link: 'https://github.com/ibelick',
+    platform: 'strava',
+    label: 'Follow me on Strava',
+    url: 'https://www.strava.com/athletes/27920118',
   },
   {
-    label: 'Twitter',
-    link: 'https://twitter.com/ibelick',
+    platform: 'instagram',
+    label: 'Follow on Instagram',
+    url: 'https://www.instagram.com/vijay_selv/',
+  },
+  { platform: 'x', label: 'Follow on X', url: 'https://x.com/vijayxsr' },
+  {
+    platform: 'github',
+    label: 'Follow on GitHub',
+    url: 'https://github.com/VijaySelvaraju',
   },
   {
-    label: 'LinkedIn',
-    link: 'https://www.linkedin.com/in/ibelick',
+    platform: 'linkedin',
+    label: 'Connect on LinkedIn',
+    url: 'https://www.linkedin.com/in/vijay-selvaraju/',
   },
-  {
-    label: 'Instagram',
-    link: 'https://www.instagram.com/ibelick',
-  },
+] as const
+
+export const NAVIGATION = [
+  { title: 'About', href: '/' },
+  ...SECTIONS.map(({ id, title }) => ({ title, href: `/portfolio#${id}` })),
+  { title: 'Community', href: '/community' },
+  { title: 'Favorites', href: '/favorites' },
 ]
-
-export const EMAIL = 'your@email.com'

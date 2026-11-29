@@ -5,15 +5,19 @@ import {
   Children,
   cloneElement,
   ReactElement,
+  HTMLAttributes,
   useEffect,
   useState,
   useId,
 } from 'react'
 
+type ItemProps = HTMLAttributes<HTMLElement> & {
+  'data-id': string
+  'data-checked'?: string
+}
+
 export type AnimatedBackgroundProps = {
-  children:
-    | ReactElement<{ 'data-id': string }>[]
-    | ReactElement<{ 'data-id': string }>
+  children: ReactElement<ItemProps>[] | ReactElement<ItemProps>
   defaultValue?: string
   onValueChange?: (newActiveId: string | null) => void
   className?: string
@@ -46,7 +50,7 @@ export function AnimatedBackground({
     }
   }, [defaultValue])
 
-  return Children.map(children, (child: any, index) => {
+  return Children.map(children, (child, index) => {
     const id = child.props['data-id']
 
     const interactionProps = enableHover

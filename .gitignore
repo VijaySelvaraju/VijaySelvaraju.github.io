@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+/Goodreads Read Shelf.csv
 
 # debug
 npm-debug.log*
