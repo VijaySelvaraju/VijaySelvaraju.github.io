@@ -20,7 +20,6 @@ type CommunityEntry = {
   role: string
   period?: string
   link?: string
-  hidden?: boolean
 }
 
 export type Favorite = {
@@ -88,7 +87,11 @@ export const EDUCATION = [
   },
 ]
 
-export const COMMUNITY: { title: string; entries: CommunityEntry[] }[] = [
+export const COMMUNITY: {
+  title: string
+  entries: CommunityEntry[]
+  collapsed?: boolean
+}[] = [
   {
     title: 'Active',
     entries: [
@@ -106,17 +109,16 @@ export const COMMUNITY: { title: string; entries: CommunityEntry[] }[] = [
   },
   {
     title: 'Past',
+    collapsed: true,
     entries: [
       {
         name: 'Be My Eyes',
         role: 'Sighted Volunteer',
-        hidden: true,
       },
       {
         name: 'Zooniverse',
         role: 'Citizen Scientist',
         period: '2017 – 2018',
-        hidden: true,
       },
     ],
   },
