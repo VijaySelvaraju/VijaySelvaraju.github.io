@@ -1,6 +1,6 @@
 # Vijay’s portfolio
 
-Hi, I’m Vijay. I live in Paris and work on the systems people at Danone use for learning and safety. Outside work, I run with Outrun and help organize badminton sessions.
+Hey, say hi to Hey. I'm Vijay. I live in Paris, and I work at Danone as the product manager of the systems people at Danone use for learning and safety. Outside work, I love to run, and I run and manage a badminton club.
 
 [Visit my portfolio](https://vijayselvaraju.github.io/)
 
