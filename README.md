@@ -1,48 +1,28 @@
-<img src="/public/cover.jpg" alt="Cover image representing Nim, a personal website template" width="100%" />
+# Vijay’s portfolio
 
-Nim is a free and open-source personal website template built with Next.js 15, React 19, Tailwind CSS v4, and Motion. Designed for developers, designers, and founders, it combines minimalism with delightful animated components powered by [Motion-Primitives](https://motion-primitives.com).
+Hi, I’m Vijay. I live in Paris and work on the systems people at Danone use for learning and safety. Outside work, I run with Outrun and help organize badminton sessions.
 
-Live demo: [https://nim-fawn.vercel.app](https://nim-fawn.vercel.app)
+[Visit my portfolio](https://vijayselvaraju.github.io/)
 
-## Features
+## Around the site
 
-- Minimal one-page portfolio layout.
-- Blog support with MDX.
-- Responsive and accessible design.
-- Easy to use
-- [Motion-Primitives](https://motion-primitives.com) for animated components.
+- [Work and education](https://vijayselvaraju.github.io/portfolio/) follows my career and studies.
+- [Community](https://vijayselvaraju.github.io/community/) is where you’ll find the clubs and groups I’m part of.
+- [Favorites](https://vijayselvaraju.github.io/favorites/) has the books and podcasts I recommend. My [bookshelf](https://vijayselvaraju.github.io/bookshelf/) has the full reading list, ratings, and a few passages I highlighted.
 
-## Getting Started
+## Working on the site
 
-For detailed setup instructions, refer to the [Installation Guide](./INSTALLATION.md).
+The portfolio uses Next.js. From the repository root, run these commands with Node.js 22 to start the local preview.
 
-```bash
-git clone https://github.com/ibelick/nim.git
-cd nim
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the local address printed in the terminal. The bio, timelines, social links, and favorites live in [app/data.ts](app/data.ts). The reading list and highlights live in [app/bookshelf/books.ts](app/bookshelf/books.ts), with [cover images](public/images/books/) stored alongside the site.
 
-## Contributing
+Pushes to `main` publish the site through the [GitHub Pages workflow](.github/workflows/pages.yml). To test the same static export locally, run `PAGES_EXPORT=1 npm run build`. The generated site is in `out/`.
 
-Contributions are welcome! Feel free to open issues or submit pull requests to improve Nim.
+## Credits
 
-## Deployment
-
-This portfolio uses GitHub Pages and publishes the static export from `main` through GitHub Actions. Build the same export locally with `PAGES_EXPORT=1 npm run build`. The generated site is in `out/`.
-
-You can deploy your site to any hosting platform that supports Next.js. For the easiest deployment experience, consider using Vercel:
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fibelick%2Fnim&env=NEXT_PUBLIC_SITE_URL&project-name=nim&repository-name=nim&redirect-url=https%3A%2F%2Ftwitter.com%2Fibelick&demo-title=Nim&demo-description=Nim%20is%20a%20free%20and%20open-source%20minimal%20personal%20website%20template%20built%20with%20Next.js%2015%2C%20React%2019%2C%20and%20Motion-Primitives.&demo-url=https%3A%2F%2Fnim.vercel.app&demo-image=https%3A%2F%2Fraw.githubusercontent.com%2Fibelick%2Fnim%2Frefs%2Fheads%2Fmain%2F.github%2Fassets%2Freadme.png&teamSlug=ibelick)
-
-## About
-
-Nim is designed to make personal branding effortless and beautiful. If you enjoy it, consider sharing it and exploring [Motion-Primitives Pro](https://pro.motion-primitives.com/).
-
-
-## Template credit
-
-This portfolio is based on [Nim by ibelick](https://github.com/ibelick/nim/tree/f797dc5f2689a5e28bd9d6d93b767e9fbbd10bec).
-The upstream footer credits are “© 2024 Nim.” and “Built with Motion-Primitives.”
+Based on [Nim by ibelick](https://github.com/ibelick/nim/tree/f797dc5f2689a5e28bd9d6d93b767e9fbbd10bec). © 2024 Nim. Built with [Motion-Primitives](https://motion-primitives.com).
