@@ -18,8 +18,9 @@ type WorkExperience = {
 type CommunityEntry = {
   name: string
   role: string
-  period: string
+  period?: string
   link?: string
+  hidden?: boolean
 }
 
 export type Favorite = {
@@ -87,26 +88,37 @@ export const EDUCATION = [
   },
 ]
 
-export const COMMUNITY: CommunityEntry[] = [
+export const COMMUNITY: { title: string; entries: CommunityEntry[] }[] = [
   {
-    name: 'Outrun',
-    role: 'Runner, occasional pilot, and full-time bargain hunter.',
-    period: '2024 – Present',
+    title: 'Active',
+    entries: [
+      {
+        name: 'Outrun',
+        role: 'Runner, occasional pilot, and full-time bargain hunter.',
+        period: '2024 – Present',
+      },
+      {
+        name: 'Paris International Badminton Association',
+        role: 'Community Operations Lead and Co-Organizer',
+        period: '2023 – Present',
+      },
+    ],
   },
   {
-    name: 'Paris International Badminton Association',
-    role: 'Community Operations Lead and Co-Organizer',
-    period: '2023 – Present',
-  },
-  {
-    name: 'Be My Eyes',
-    role: 'Sighted Volunteer',
-    period: '2023 – Present',
-  },
-  {
-    name: 'Zooniverse',
-    role: 'Citizen Scientist',
-    period: '2017 – 2018',
+    title: 'Past',
+    entries: [
+      {
+        name: 'Be My Eyes',
+        role: 'Sighted Volunteer',
+        hidden: true,
+      },
+      {
+        name: 'Zooniverse',
+        role: 'Citizen Scientist',
+        period: '2017 – 2018',
+        hidden: true,
+      },
+    ],
   },
 ]
 export const FAVORITES: {
@@ -162,8 +174,9 @@ export const FAVORITES: {
 
 export const ABOUT = {
   heading: 'Hey, Vijay here! A little more about me.',
-  work: 'I’m based in Paris, where I manage the technology behind learning and safety at Danone. Before that, I worked on core HR systems at Red Bull’s global headquarters in Salzburg, Austria.',
-  running: 'I love running, and Outrun is my favorite run club.',
+  work: 'I’m based in Paris, where I manage the technology behind learning and safety at Danone. Before that, I worked on Core HR Systems at Red Bull’s Global Headquarters in Salzburg, Austria.',
+  running:
+    'I love running with Outrun, my favorite run club. I’m also its unofficial bargain hunter.',
   interests:
     'I love listening to podcasts and music, and I’m always happy to get back to a good book (Team Kindle for the win). I also enjoy tinkering with open-source software and building small tools to solve my own everyday problems.',
   invitation: 'Running and badminton invitations are welcome.',

@@ -26,12 +26,12 @@ export default function Home() {
         <h1>{ABOUT.heading}</h1>
         <p>{ABOUT.work}</p>
         <p>
-          {ABOUT.running} On weekends, I manage a{' '}
+          {ABOUT.running} On weekends, I manage the{' '}
           <Link
             href="/community"
             className="underline underline-offset-4 hover:text-[var(--accent)]"
           >
-            badminton club
+            largest open-access badminton club in Paris
           </Link>
           .
         </p>
