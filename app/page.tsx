@@ -6,6 +6,7 @@ import {
   faXTwitter,
 } from '@fortawesome/free-brands-svg-icons'
 import { Mail } from 'lucide-react'
+import Link from 'next/link'
 import { ABOUT, SOCIAL_LINKS } from './data'
 import { ProfilePhoto } from './profile-photo'
 
@@ -23,9 +24,19 @@ export default function Home() {
       <ProfilePhoto />
       <article className="about-bio">
         <h1>{ABOUT.heading}</h1>
-        {ABOUT.paragraphs.map((text) => (
-          <p key={text}>{text}</p>
-        ))}
+        <p>{ABOUT.work}</p>
+        <p>
+          {ABOUT.running} On weekends, I manage a{' '}
+          <Link
+            href="/community"
+            className="underline underline-offset-4 hover:text-[var(--accent)]"
+          >
+            badminton club
+          </Link>
+          .
+        </p>
+        <p>{ABOUT.interests}</p>
+        <p>{ABOUT.invitation}</p>
       </article>
       <aside className="contact-list" aria-label="Social profiles and email">
         <ul>

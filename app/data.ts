@@ -162,12 +162,11 @@ export const FAVORITES: {
 
 export const ABOUT = {
   heading: 'Hey, Vijay here! A little more about me.',
-  paragraphs: [
-    'Give me a coffee receipt and there’s a decent chance I’ll turn it into a side project. I built a tool that lets me say “four euros for coffee,” check what it heard, and send the expense to my budget in YNAB.',
-    'I’m based in Paris, where I manage the technology behind learning and safety at Danone. Before that, I worked on HR systems at Red Bull in Salzburg. One of my favorite things to build outside work was a reader for the French citizenship handbook. You can put the French and English passages side by side, bookmark the tricky bits, and keep reading when the Métro loses signal.',
-    'Away from the screen, I co-organize badminton sessions in Paris.',
-    'If you’ve got a little problem that deserves its own little tool, I’d love to hear it. Badminton invitations are welcome too.',
-  ],
+  work: 'I’m based in Paris, where I manage the technology behind learning and safety at Danone. Before that, I worked on core HR systems at Red Bull’s global headquarters in Salzburg, Austria.',
+  running: 'I love running, and Outrun is my favorite run club.',
+  interests:
+    'I love listening to podcasts and music, and I’m always happy to get back to a good book (Team Kindle for the win). I also enjoy tinkering with open-source software and building small tools to solve my own everyday problems.',
+  invitation: 'Running and badminton invitations are welcome.',
   photo: '/images/temporary-landscape.jpg',
   photoDescription: 'Mountain valley',
   email: 'vijayselvaraju26@gmail.com',
