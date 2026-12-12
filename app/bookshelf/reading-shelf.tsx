@@ -1,22 +1,31 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Image from 'next/image'
 import { BookOpen, Grid2X2, List } from 'lucide-react'
 import type { Book } from './books'
+
+function searchable(text: string) {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[’‘]/g, "'")
+}
 
 export function ReadingShelf({ books }: { books: Book[] }) {
   const [query, setQuery] = useState('')
   const [tag, setTag] = useState('')
   const [view, setView] = useState<'grid' | 'list'>('grid')
   const [withNotes, setWithNotes] = useState(false)
-  const term = query.trim().toLocaleLowerCase()
+  const search = useRef<HTMLInputElement>(null)
+  const term = searchable(query.trim())
   const tags = [...new Set(books.flatMap((book) => book.tags ?? []))].sort()
   const visible = books.filter(
     (book) =>
       (!withNotes || book.review || book.highlight) &&
       (!tag || book.tags?.includes(tag)) &&
-      `${book.title} ${book.author}`.toLocaleLowerCase().includes(term),
+      searchable(`${book.title} ${book.author}`).includes(term),
   )
 
   return (
@@ -25,11 +34,12 @@ export function ReadingShelf({ books }: { books: Book[] }) {
         <div className="flex flex-wrap items-center gap-3">
           <input
             type="search"
+            ref={search}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             aria-label="Search by title or author"
             placeholder="Search by title or author"
-            className="min-w-0 flex-[1_1_15rem] rounded-lg border border-[var(--hairline)] bg-[var(--pill)] px-3 py-2 text-sm"
+            className="min-w-0 flex-[1_1_15rem] rounded-lg border border-[var(--hairline)] bg-[var(--pill)] px-3 py-2 text-base placeholder:text-[var(--muted)] sm:text-sm"
           />
           <div role="group" aria-label="Bookshelf view" className="shelf-view">
             <button
@@ -53,7 +63,7 @@ export function ReadingShelf({ books }: { books: Book[] }) {
             aria-label="Filter by tag"
             value={tag}
             onChange={(event) => setTag(event.target.value)}
-            className="max-w-full rounded-lg border border-[var(--hairline)] bg-[var(--pill)] px-2 py-1.5"
+            className="max-w-full rounded-lg border border-[var(--hairline)] bg-[var(--pill)] px-2 py-1.5 text-base sm:text-sm"
           >
             <option value="">All tags</option>
             {tags.map((name) => (
@@ -62,7 +72,7 @@ export function ReadingShelf({ books }: { books: Book[] }) {
               </option>
             ))}
           </select>
-          <label className="flex items-center gap-2">
+          <label className="flex min-h-8 cursor-pointer items-center gap-2">
             <input
               type="checkbox"
               checked={withNotes}
@@ -72,11 +82,27 @@ export function ReadingShelf({ books }: { books: Book[] }) {
           </label>
         </div>
       </div>
-      <p aria-live="polite" className="my-4 text-sm text-[var(--muted)]">
-        {visible.length === books.length
-          ? `${books.length} books read`
-          : `${visible.length} of ${books.length} books`}
-      </p>
+      <div className="my-4 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <p role="status" className="text-[var(--muted)]">
+          {visible.length === books.length
+            ? `${books.length} books read`
+            : `${visible.length} of ${books.length} books`}
+        </p>
+        {(query || tag || withNotes) && (
+          <button
+            type="button"
+            className="min-h-7 cursor-pointer underline underline-offset-4 hover:text-[var(--accent)]"
+            onClick={() => {
+              setQuery('')
+              setTag('')
+              setWithNotes(false)
+              search.current?.focus()
+            }}
+          >
+            Clear filters
+          </button>
+        )}
+      </div>
       {visible.length === 0 && <p>No books match these filters.</p>}
       <ul className="reading-shelf" data-view={view}>
         {visible.map((book) => (
@@ -99,12 +125,11 @@ export function ReadingShelf({ books }: { books: Book[] }) {
               </h2>
               <p className="mt-1 text-sm text-[var(--muted)]">{book.author}</p>
               {book.rating != null && (
-                <p
-                  className="mt-1.5 text-sm text-[var(--muted)]"
-                  aria-label={`My rating: ${book.rating} out of 5`}
-                >
-                  <span aria-hidden="true">★ </span>
-                  {book.rating} / 5
+                <p className="mt-1.5 text-sm text-[var(--muted)]">
+                  <span aria-hidden="true">★ {book.rating} / 5</span>
+                  <span className="sr-only">
+                    My rating is {book.rating} out of 5
+                  </span>
                 </p>
               )}
               {view === 'list' && !!book.tags?.length && (
@@ -114,8 +139,9 @@ export function ReadingShelf({ books }: { books: Book[] }) {
               )}
               {(book.review || book.highlight) && (
                 <details className="mt-3 text-sm">
-                  <summary className="cursor-pointer underline underline-offset-4">
+                  <summary className="min-h-7 cursor-pointer underline underline-offset-4">
                     {book.review ? 'Read my review' : 'Read highlight'}
+                    <span className="sr-only"> for {book.title}</span>
                   </summary>
                   {book.review && (
                     <p className="mt-3 whitespace-pre-line">{book.review}</p>

@@ -1,15 +1,17 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '../site'
 import { ChevronDown } from 'lucide-react'
 import { COMMUNITY } from '../data'
 import { TimelineRow } from '../portfolio/timeline-row'
 
-export const metadata: Metadata = {
-  title: 'Community | Vijay',
-}
+export const metadata = pageMetadata(
+  '/community/',
+  'Community | Vijay',
+  'Running with Outrun, organizing badminton in Paris and my past volunteer work.',
+)
 
 export default function CommunityPage() {
   return (
-    <main className="mx-auto w-full max-w-screen-sm px-6 pt-14 pb-12">
+    <main id="main" className="mx-auto w-full max-w-screen-sm px-6 pt-14 pb-12">
       <h1 className="text-4xl font-medium tracking-tight">Community</h1>
       {COMMUNITY.map(({ title, entries, collapsed }) => {
         const timeline = (

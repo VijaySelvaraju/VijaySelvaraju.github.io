@@ -19,13 +19,14 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - uses: actions/configure-pages@v5
       - run: npm ci
-      - run: npm run build
-        env:
-          PAGES_EXPORT: '1'
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build:pages
+      - run: npm run check:pages
       - uses: actions/upload-pages-artifact@v4
         with:
           path: out

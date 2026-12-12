@@ -10,14 +10,15 @@ export function ProfilePhoto() {
     <button
       type="button"
       className="profile-photo"
-      aria-label={flipped ? 'Show photograph' : 'Show photo caption'}
+      aria-label="Show photo caption"
+      aria-describedby="photo-caption"
       aria-pressed={flipped}
       onClick={() => setFlipped(!flipped)}
     >
       <span className="photo-card">
         <span className="photo-face">
           <Image
-            priority
+            preload
             src={ABOUT.photo}
             alt={ABOUT.photoDescription}
             fill
@@ -25,11 +26,7 @@ export function ProfilePhoto() {
           />
         </span>
         <span className="photo-face photo-back">
-          <span>
-            landscape.jpeg
-            <br />
-            {ABOUT.photoDescription}
-          </span>
+          <span id="photo-caption">{ABOUT.photoDescription}</span>
         </span>
       </span>
     </button>

@@ -5,56 +5,48 @@ import Link from 'next/link'
 import { ChevronDown, Moon, Sun, X } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { usePathname, useRouter } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
-import { ABOUT, NAVIGATION } from './data'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { NAVIGATION } from './data'
+import { NavigationLinks } from './navigation-links'
+
+function subscribeToHash(notify: () => void) {
+  window.addEventListener('hashchange', notify)
+  return () => window.removeEventListener('hashchange', notify)
+}
+
+function getHash() {
+  return window.location.hash
+}
 
 export function Header() {
   const dialog = useRef<HTMLDialogElement>(null)
   const { resolvedTheme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
   const pathname = usePathname().replace(/\/$/, '') || '/'
   const router = useRouter()
-  const [hash, setHash] = useState('')
+  const hash = useSyncExternalStore(subscribeToHash, getHash, () => null)
+
   useEffect(() => {
-    setMounted(true)
-    const sync = () => {
-      const fragment = window.location.hash
-      if (pathname === '/portfolio') {
-        if (fragment === '#community') router.replace('/community')
-        if (fragment === '#favorites') router.replace('/favorites')
-      }
-      setHash(fragment)
-    }
-    sync()
-    window.addEventListener('hashchange', sync)
-    window.addEventListener('popstate', sync)
-    return () => {
-      window.removeEventListener('hashchange', sync)
-      window.removeEventListener('popstate', sync)
-    }
-  }, [pathname, router])
+    if (pathname !== '/portfolio') return
+    if (hash === '#community') router.replace('/community')
+    if (hash === '#favorites') router.replace('/favorites')
+  }, [pathname, hash, router])
+
   const currentHref =
     pathname === '/portfolio'
-      ? pathname + (hash || '#work')
+      ? hash === '#education'
+        ? '/portfolio/#education'
+        : '/portfolio/#work'
       : pathname === '/bookshelf'
         ? '/favorites'
         : pathname
-  const current =
-    NAVIGATION.find(({ href }) => href === currentHref)?.title ?? 'Work'
-  const dark = mounted && resolvedTheme === 'dark'
-  const links = NAVIGATION.map(({ title, href }) => (
-    <Link
-      key={href}
-      href={href}
-      aria-current={title === current ? 'location' : undefined}
-      onClick={() => {
-        setHash(href.includes('#') ? href.slice(href.indexOf('#')) : '')
-        dialog.current?.close()
-      }}
-    >
-      {title}
-    </Link>
-  ))
+  const current = NAVIGATION.find(({ href }) => href === currentHref)?.title
+  const dark = hash !== null && resolvedTheme === 'dark'
+  const links = (
+    <NavigationLinks
+      current={current}
+      onNavigate={() => dialog.current?.close()}
+    />
+  )
 
   return (
     <header className="site-width site-header">
@@ -63,7 +55,7 @@ export function Header() {
         aria-label="Vijay’s homepage"
         className="avatar header-pill"
       >
-        <Image src={ABOUT.photo} alt="" width={36} height={36} />
+        <Image src="/images/avatar.png" alt="" width={36} height={36} />
       </Link>
       <nav className="desktop-nav header-pill" aria-label="Main">
         {links}
@@ -74,7 +66,8 @@ export function Header() {
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
       >
-        {current}
+        <span className="sr-only">Open navigation · </span>
+        {current ?? 'Menu'}
         <ChevronDown size={14} aria-hidden="true" />
       </button>
       <dialog
@@ -82,11 +75,7 @@ export function Header() {
         ref={dialog}
         aria-labelledby="navigation-title"
         onClick={(event) => {
-          if (
-            event.target === dialog.current &&
-            !dialog.current?.firstElementChild?.contains(event.target as Node)
-          )
-            dialog.current?.close()
+          if (event.target === event.currentTarget) event.currentTarget.close()
         }}
       >
         <div>
@@ -111,7 +100,7 @@ export function Header() {
         aria-checked={dark}
         onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
       >
-        <span className="switch-knob">
+        <span className="switch-knob" aria-hidden="true">
           <Sun size={15} className="light-icon" />
           <Moon size={15} className="dark-icon" />
         </span>

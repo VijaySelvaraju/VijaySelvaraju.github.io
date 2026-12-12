@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
-import { PROFILE } from './data'
+import { siteUrl } from './site'
 import { Header } from './header'
 import { Footer } from './footer'
 import { ThemeProvider } from 'next-themes'
@@ -9,17 +9,18 @@ import { ThemeProvider } from 'next-themes'
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#ffffff',
 }
 
 export const metadata: Metadata = {
-  title: `${PROFILE.name} | Personal Portfolio`,
-  description: `${PROFILE.name}’s work, education, community, and favorite books, podcasts, and music.`,
+  metadataBase: siteUrl,
+  title: 'Vijay',
+  icons: { icon: '/images/avatar.png' },
 }
 
-const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin'],
+const inter = localFont({
+  src: '../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+  weight: '100 900',
+  display: 'swap',
 })
 
 export default function RootLayout({
@@ -37,6 +38,9 @@ export default function RootLayout({
           defaultTheme="system"
         >
           <div className="flex min-h-screen w-full flex-col">
+            <a className="skip-link" href="#main">
+              Skip to content
+            </a>
             <Header />
             {children}
             <Footer />

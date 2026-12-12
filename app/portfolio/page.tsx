@@ -1,7 +1,14 @@
+import { pageMetadata } from '../site'
 import type { ReactNode } from 'react'
 import { EDUCATION, PROFILE, SECTIONS, WORK_EXPERIENCE } from '../data'
 import { HeroTerrain } from '../hero-terrain'
 import { TimelineRow } from './timeline-row'
+
+export const metadata = pageMetadata(
+  '/portfolio/',
+  'Work and Education | Vijay',
+  'My work in HR technology at Danone and Red Bull, earlier roles, and studies in business and computer science.',
+)
 
 export default function Personal() {
   const entries: Record<(typeof SECTIONS)[number]['id'], ReactNode[]> = {
@@ -28,7 +35,7 @@ export default function Personal() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-screen-sm px-6">
+    <main id="main" className="mx-auto w-full max-w-screen-sm px-6">
       <h1 className="mt-14 text-4xl font-medium tracking-tight sm:mt-16">
         {PROFILE.intro}
       </h1>

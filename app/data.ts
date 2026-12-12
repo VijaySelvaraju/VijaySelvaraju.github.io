@@ -155,7 +155,7 @@ export const FAVORITES: {
     {
       title: 'The Lazarus Heist',
       creator: 'Jean Lee and Geoff White',
-      link: 'https://podcasts.apple.com/us/podcast/the-lazarus-heist-s1-trailer/id1561990291?i=1000516329454',
+      link: 'https://podcasts.apple.com/us/podcast/the-lazarus-heist-s1-1-hacking-hollywood/id1561990291?i=1000517674531',
       feed: 'https://podcasts.files.bbci.co.uk/w13xtvg9.rss',
     },
     {
@@ -183,7 +183,7 @@ export const ABOUT = {
     'I love listening to podcasts and music, and I’m always happy to get back to a good book (Team Kindle for the win). I also enjoy tinkering with open-source software and building small tools to solve my own everyday problems.',
   invitation: 'Running and badminton invitations are welcome.',
   photo: '/images/temporary-landscape.jpg',
-  photoDescription: 'Mountain valley',
+  photoDescription: 'A winding road through a misty mountain valley',
   email: 'vijayselvaraju26@gmail.com',
 }
 
@@ -213,7 +213,7 @@ export const SOCIAL_LINKS = [
 
 export const NAVIGATION = [
   { title: 'About', href: '/' },
-  ...SECTIONS.map(({ id, title }) => ({ title, href: `/portfolio#${id}` })),
+  ...SECTIONS.map(({ id, title }) => ({ title, href: `/portfolio/#${id}` })),
   { title: 'Community', href: '/community' },
   { title: 'Favorites', href: '/favorites' },
 ]

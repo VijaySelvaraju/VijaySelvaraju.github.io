@@ -1,35 +1,5 @@
 @import 'tailwindcss';
-@plugin '@tailwindcss/typography';
 @custom-variant dark (&:is(.dark *));
-
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
-  }
-}
-
-:root {
-  --sh-class: #7aa2f7;
-  --sh-sign: #89ddff;
-  --sh-string: #9ece6a;
-  --sh-keyword: #bb9af7;
-  --sh-comment: #565f89;
-  --sh-jsxliterals: #7aa2f7;
-  --sh-property: #73daca;
-  --sh-entity: #e0af68;
-}
 
 :focus-visible {
   outline: 2px solid currentColor;
@@ -345,14 +315,14 @@ a.contact-row:hover {
 .footer-inner p {
   color: var(--muted);
 }
-@media (min-width: 640px) and (max-width: 1151px) {
+@media (min-width: 701px) and (max-width: 1151px) {
   .site-width {
     width: calc(100% - 96px);
   }
 }
 @media (max-width: 1023px) {
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 60px;
     margin-top: 40px;
   }
@@ -367,7 +337,7 @@ a.contact-row:hover {
     grid-row: auto;
   }
 }
-@media (max-width: 639px) {
+@media (max-width: 700px) {
   .desktop-nav {
     display: none;
   }
@@ -390,7 +360,14 @@ a.contact-row:hover {
     align-items: flex-start;
   }
   .footer-inner nav {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: start;
+    gap: 12px clamp(12px, 5vw, 32px);
+  }
+  .site-footer {
+    margin-top: 64px;
+    padding-block: 32px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -566,5 +543,51 @@ a.contact-row:hover {
   }
   .timeline-period {
     font-size: 0.75rem;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+.site-header nav a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+body:has(.navigation-sheet[open]) {
+  overflow: hidden;
+}
+.timeline-row,
+.reading-shelf > li,
+.email-row a {
+  overflow-wrap: anywhere;
+}
+.email-row svg {
+  flex-shrink: 0;
+}
+@media (max-width: 374px) {
+  .timeline-row {
+    grid-template-columns: 1.75rem minmax(0, 1fr) 5.25rem;
+    column-gap: 0.45rem;
+  }
+  .organization-mark {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .timeline-row h3 {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .mobile-nav {
+    margin-right: 8px;
+    padding-inline: 10px;
   }
 }

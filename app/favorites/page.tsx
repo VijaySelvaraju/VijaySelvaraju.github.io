@@ -1,11 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '../site'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { FAVORITES, type Favorite } from '../data'
 
-export const metadata: Metadata = {
-  title: 'Favorites | Vijay',
-}
+export const metadata = pageMetadata(
+  '/favorites/',
+  'Favorites | Vijay',
+  'My favorite books and podcasts, with links to my bookshelf, episodes and RSS feeds.',
+)
 
 export default function FavoritesPage() {
   const categories: { id: string; title: string; picks: Favorite[] }[] = [
@@ -21,7 +23,7 @@ export default function FavoritesPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-screen-sm px-6 pt-14 pb-12">
+    <main id="main" className="mx-auto w-full max-w-screen-sm px-6 pt-14 pb-12">
       <h1 className="mb-8 text-4xl font-medium tracking-tight">Favorites</h1>
       {categories.map(({ id, title, picks }) => (
         <section
@@ -35,30 +37,35 @@ export default function FavoritesPage() {
           {picks.length > 0 && (
             <ul className="mt-3 space-y-2 text-sm">
               {picks.map(({ title, creator, link, feed, note }) => (
-                <li key={JSON.stringify([title, creator])}>
-                  {link ? (
-                    <a
-                      href={link}
-                      className="underline decoration-zinc-400 underline-offset-4 hover:decoration-current"
-                    >
-                      {title}
-                    </a>
-                  ) : (
-                    title
-                  )}
-                  {creator && (
-                    <span className="text-[var(--muted)]"> · {creator}</span>
-                  )}
+                <li
+                  key={title}
+                  className="flex items-start justify-between gap-3"
+                >
+                  <div>
+                    {link ? (
+                      <a
+                        href={link}
+                        className="underline decoration-zinc-400 underline-offset-4 hover:decoration-current"
+                      >
+                        {title}
+                      </a>
+                    ) : (
+                      title
+                    )}
+                    {creator && (
+                      <span className="text-[var(--muted)]"> · {creator}</span>
+                    )}
+                    {note && <p className="text-[var(--muted)]">{note}</p>}
+                  </div>
                   {feed && (
                     <a
-                      className="ml-2 text-xs underline underline-offset-4"
+                      className="inline-flex min-h-7 min-w-9 shrink-0 justify-center text-xs leading-5 underline underline-offset-4 hover:text-[var(--accent)]"
                       href={feed}
                       aria-label={`RSS feed for ${title}`}
                     >
                       RSS
                     </a>
                   )}
-                  {note && <p className="text-[var(--muted)]">{note}</p>}
                 </li>
               ))}
             </ul>

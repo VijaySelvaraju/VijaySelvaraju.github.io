@@ -1,18 +1,18 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '../site'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { books, currentlyReading } from './books'
 import { ReadingShelf } from './reading-shelf'
 
-export const metadata: Metadata = {
-  title: 'Bookshelf | Vijay',
-  description:
-    'Books Vijay has read, with ratings, notes, and selected highlights.',
-}
+export const metadata = pageMetadata(
+  '/bookshelf/',
+  'Bookshelf | Vijay',
+  'Books I’ve read, with ratings, tags and selected highlights. Search by title or author.',
+)
 
 export default function BookshelfPage() {
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 pt-14 pb-12">
+    <main id="main" className="mx-auto w-full max-w-4xl px-6 pt-14 pb-12">
       <Link
         href="/favorites#books"
         className="mb-4 inline-flex items-center gap-2 text-sm text-[var(--muted)] hover:text-[var(--accent)]"
